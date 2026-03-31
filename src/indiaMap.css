@@ -1,0 +1,241 @@
+/* ============================================================================
+   INDIA CYBER MAP - STYLES
+   ============================================================================
+   Cyberpunk-themed geospatial interface with terminal overlay
+   Colors: Cyan (#00f3ff, #2affff) + Pink/Red (#ff2a5e, #ff6a9e)
+   ============================================================================ */
+
+/* ============================================================================
+   STATE MAP STYLING
+   ============================================================================ */
+
+/* Base state polygon styling */
+.state {
+  fill: rgba(0, 45, 65, 0.7);
+  stroke: #2affff;
+  stroke-width: 0.85px;
+  transition: fill 0.12s ease-out, stroke-width 0.1s, filter 0.1s;
+  cursor: crosshair;
+  vector-effect: non-scaling-stroke;
+}
+
+/* State hover effect - bright cyan glow */
+.state:hover {
+  fill: rgba(0, 210, 255, 0.45);
+  stroke: white;
+  stroke-width: 1.6px;
+  filter: drop-shadow(0 0 4px cyan);
+}
+
+/* Selected/tracked state - pink highlight with pulsing glow */
+.state.selected {
+  fill: #ff2a5ecc;
+  stroke: #ffffff;
+  stroke-width: 2px;
+  filter: drop-shadow(0 0 6px #ff2a5e);
+  animation: softPulseSelect 1.8s infinite ease;
+}
+
+/* Pulsing animation for selected states */
+@keyframes softPulseSelect {
+  0% {
+    filter: drop-shadow(0 0 2px #ff2a5e);
+    stroke-width: 2px;
+  }
+  100% {
+    filter: drop-shadow(0 0 9px #ff6a9e);
+    stroke-width: 2.1px;
+  }
+}
+
+/* ============================================================================
+   TOOLTIP STYLING
+   ============================================================================ */
+
+/* Floating tooltip for state info on hover */
+.tooltip {
+  position: fixed;
+  background: rgba(0, 12, 24, 0.98);
+  backdrop-filter: blur(12px);
+  border-left: 4px solid #00f3ff;
+  border-radius: 8px;
+  padding: 6px 15px;
+  color: #bffff0;
+  font-weight: bold;
+  font-size: 0.8rem;
+  pointer-events: none;
+  z-index: 10000;
+  white-space: nowrap;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+  font-family: monospace;
+  transition: opacity 0.08s;
+  opacity: 0;
+}
+
+/* Search icon before tooltip text */
+.tooltip:before {
+  content: "🔍 ";
+  filter: drop-shadow(0 0 2px cyan);
+}
+
+/* ============================================================================
+   MAP SVG STYLING
+   ============================================================================ */
+
+/* Main SVG element for D3 map rendering */
+.map-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: auto;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
+}
+
+/* ============================================================================
+   LOADING OVERLAY
+   ============================================================================ */
+
+/* Full-screen loading overlay with blur effect */
+.loader-overlay {
+  position: absolute;
+  inset: 0;
+  background: #01040cee;
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 30;
+  color: #00f3ff;
+  font-size: 1rem;
+  border-radius: 32px;
+  font-weight: bold;
+  gap: 12px;
+}
+
+/* ============================================================================
+   CURSOR & ANIMATIONS
+   ============================================================================ */
+
+/* Blinking cursor element */
+.blink-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 12px;
+  background-color: #00f3ff;
+  margin-left: 8px;
+  animation: blinkStep 1s step-end infinite;
+  vertical-align: middle;
+  box-shadow: 0 0 4px cyan;
+}
+
+/* Cursor blink animation - on/off pattern */
+@keyframes blinkStep {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Terminal log line prefix styling */
+.log-line:before {
+  content: "> ";
+  color: #00f3ff;
+  font-weight: bold;
+}
+
+/* Glitch effect animation for header text */
+@keyframes glitchText {
+  0%,
+  92%,
+  100% {
+    text-shadow: 0 0 6px #00f3ff;
+    transform: skew(0deg);
+  }
+  94% {
+    text-shadow: -1px 0 #ff2a5e, 1px 0 #00f3ff;
+    transform: skew(1deg);
+  }
+  97% {
+    text-shadow: 1px 0 #ff2a5e, -1px 0 #00f3ff;
+    transform: skew(-0.5deg);
+  }
+}
+
+/* ============================================================================
+   SCANLINES & VISUAL EFFECTS
+   ============================================================================ */
+
+/* Scanline effect container - fixed to viewport */
+.scanlines-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0.35;
+}
+
+/* Animated scanlines pattern */
+.scanlines {
+  width: 100%;
+  height: 200%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 255, 200, 0.07) 0px,
+    rgba(0, 255, 200, 0.07) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+  animation: driftScan 10s linear infinite;
+}
+
+/* Continuous drifting scanline animation */
+@keyframes driftScan {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+/* ============================================================================
+   LOG AREA & SCROLLBAR
+   ============================================================================ */
+
+/* Terminal log display area with custom scrollbar */
+.log-area {
+  scrollbar-width: thin;
+  scrollbar-color: #00f3ff #051220;
+}
+
+/* Webkit scrollbar track styling */
+.log-area::-webkit-scrollbar {
+  width: 4px;
+}
+
+/* Scrollbar track background */
+.log-area::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 2px;
+}
+
+/* Scrollbar thumb (slider) with cyan glow */
+.log-area::-webkit-scrollbar-thumb {
+  background: #00f3ff;
+  border-radius: 2px;
+  box-shadow: 0 0 4px rgba(0, 243, 255, 0.5);
+}
+
+/* Scrollbar thumb hover effect - brighter cyan */
+.log-area::-webkit-scrollbar-thumb:hover {
+  background: #2affff;
+}
