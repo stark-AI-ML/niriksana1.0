@@ -12,6 +12,7 @@ const App = () => {
       <LeftSidebar />
       <MainContent />
       <RightSidebar />
+      
     </div>
   );
 };

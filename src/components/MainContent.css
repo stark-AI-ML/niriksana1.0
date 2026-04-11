@@ -208,7 +208,7 @@
 
 .main-content::-webkit-scrollbar-thumb:hover {
   background: rgba(0, 243, 255, 0.4);
-}
+
   display: none;
   z-index: 1000;
   box-shadow: 0 0 8px rgba(0, 243, 255, 0.6);
@@ -323,7 +323,7 @@
     padding: 0.3rem 0.4rem;
   }
 }
-}
+
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
