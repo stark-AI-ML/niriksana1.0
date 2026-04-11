@@ -1,7 +1,5 @@
 /* CSS Variables – easily change color scheme */
 :root {
-  --bg-wrapper: #0a0a14;
-  --bg-svg: #0a0a14;
   --state-fill: #424242;
   --state-stroke: #2c3e50;
   --state-stroke-hover: white;
@@ -12,26 +10,15 @@
   --tooltip-font: monospace;
 }
 
-.wrapper {
-  position: relative;
-  width: 100%;
-  max-width: 900px;
-  margin: 0 auto;
-  background: var(--bg-wrapper);
-  border-radius: 20px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-  padding: 10px;
-}
-
-.svg {
+.map-svg {
   display: block;
   width: 100%;
-  height: auto;
-  background: var(--bg-svg);
-  border-radius: 16px;
+  height: 100%;
+  pointer-events: auto;
 }
 
 .state {
+  fill: var(--state-fill);
   stroke: var(--state-stroke);
   stroke-width: 1.2;
   transition: fill 0.2s, stroke 0.2s;
@@ -44,6 +31,12 @@
   stroke-width: 1.8;
 }
 
+.state.selected {
+  fill: #0ff;
+  stroke: #0ff;
+  stroke-width: 2;
+}
+
 .tooltip {
   position: fixed;
   background: var(--tooltip-bg);
@@ -53,7 +46,7 @@
   border-left: 3px solid var(--tooltip-border);
   border-radius: 6px;
   font-family: var(--tooltip-font);
-  font-size: 0.9rem;
+  font-size: clamp(0.7rem, 2vw, 0.9rem);
   pointer-events: none;
   z-index: 1000;
   white-space: nowrap;
@@ -62,9 +55,22 @@
 }
 
 /* Responsive adjustments */
-@media (max-width: 600px) {
-  .tooltip {
-    font-size: 0.7rem;
-    padding: 4px 10px;
+@media (max-width: 768px) {
+  .state {
+    stroke-width: 1;
+  }
+  
+  .state:hover {
+    stroke-width: 1.5;
+  }
+}
+
+@media (max-width: 480px) {
+  .state {
+    stroke-width: 0.8;
+  }
+  
+  .state:hover {
+    stroke-width: 1.2;
   }
 }

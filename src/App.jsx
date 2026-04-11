@@ -8,7 +8,7 @@ import RightSidebar from './components/RightSideBar';
 const App = () => {
   return (
     <div className="app-container">
-      <Navbar></Navbar>
+      <Navbar />
       <LeftSidebar />
       <MainContent />
       <RightSidebar />

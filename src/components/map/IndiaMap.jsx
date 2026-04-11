@@ -92,13 +92,12 @@ const IndiaCyberMap = memo(() => {
   const updateTooltipPosition = useCallback((clientX, clientY) => {
     const tooltip = tooltipRef.current;
     if (!tooltip) return;
-    let left = clientX + 16;
-    let top = clientY - 32;
+    let left = clientX + 10;
+    let top = clientY + 15;
     const maxX = window.innerWidth - tooltip.offsetWidth - 8;
     const maxY = window.innerHeight - tooltip.offsetHeight - 8;
     if (left > maxX) left = clientX - tooltip.offsetWidth - 10;
-    if (top < 8) top = clientY + 18;
-    if (top > maxY) top = maxY;
+    if (top > maxY) top = clientY - tooltip.offsetHeight - 10;
     tooltip.style.transform = `translate3d(${left}px, ${top}px, 0)`;
   }, []);
 
@@ -117,6 +116,9 @@ const IndiaCyberMap = memo(() => {
       svg.setAttribute("class", "map-svg");
       svg.setAttribute("viewBox", "0 0 800 800");
       svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+      svg.style.width = "100%";
+      svg.style.height = "100%";
+      svg.style.display = "block";
       svg.style.willChange = "contents";
       mapContainerRef.current.appendChild(svg);
       svgRef.current = svg;
@@ -484,38 +486,47 @@ const IndiaCyberMap = memo(() => {
       /* ----- Responsive terminal panel ----- */
       .terminal-panel {
         position: absolute;
-        top: 16px;
-        right: 16px;
+        top: 8px;
+        right: 8px;
         background: rgba(2, 8, 18, 0.95);
         backdrop-filter: blur(14px);
-        border-radius: 12px;
-        border: 1px solid #00f3ff;
-        border-left: 3px solid #00f3ff;
-        padding: 10px 12px;
+        border-radius: 4px;
+        border: 1px solid rgba(0, 243, 255, 0.5);
+        border-left: 2px solid #00f3ff;
+        padding: 4px;
         color: #bbffdd;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
         z-index: 100;
         display: flex;
         flex-direction: column;
-        width: clamp(180px, 22vw, 280px);
-        max-height: clamp(160px, 25vh, 260px);
-        font-size: clamp(0.5rem, 1.8vw, 0.65rem);
+        width: clamp(80px, 10vw, 120px);
+        max-height: clamp(60px, 8vh, 85px);
+        font-size: 0.35rem;
+        transition: all 0.3s ease;
       }
 
-      @media (max-width: 640px) {
+      @media (max-width: 768px) {
         .terminal-panel {
-          top: 8px;
-          right: 8px;
-          width: clamp(150px, 35vw, 200px);
-          max-height: clamp(140px, 22vh, 200px);
-          padding: 6px 8px;
+          top: 4px;
+          right: 4px;
+          width: 80px;
+          max-height: 55px;
+          padding: 2px 4px;
+          border-radius: 4px;
         }
         .terminal-panel .log-area {
-          max-height: calc(100% - 30px);
-          font-size: 0.55rem;
+          max-height: calc(100% - 15px);
+          font-size: 0.3rem;
         }
         .terminal-panel .log-line {
-          font-size: 0.5rem;
+          font-size: 0.3rem;
+          margin: 0;
+          line-height: 1.1;
+        }
+        .terminal-panel .header {
+          padding-bottom: 2px;
+          margin-bottom: 2px;
+          min-height: 10px;
         }
       }
 
@@ -524,11 +535,11 @@ const IndiaCyberMap = memo(() => {
         justify-content: space-between;
         align-items: center;
         border-bottom: 1px solid #00f3ff;
-        padding-bottom: 6px;
-        margin-bottom: 6px;
+        padding-bottom: 2px;
+        margin-bottom: 2px;
         font-weight: bold;
-        letter-spacing: 0.5px;
-        min-height: 18px;
+        letter-spacing: 0.2px;
+        min-height: 10px;
       }
 
       .terminal-panel .header span {
@@ -587,33 +598,14 @@ const IndiaCyberMap = memo(() => {
   // ---------- Render (only terminal panel re-renders on state change) ----------
   return (
     <div
+      ref={mapContainerRef}
+      className="map-overlay"
       style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        width: "100%",
-        height: "100vh",
-        padding: "16px",
-        background: "radial-gradient(circle at 30% 20%, #051220, #010409)",
+        overflow: "hidden",
+        transform: "translateZ(0)",
       }}
     >
-      <div
-        ref={mapContainerRef}
-        style={{
-          position: "relative",
-          width: "100%",
-          height: "100%",
-          maxWidth: "1200px",
-          maxHeight: "900px",
-          background: "radial-gradient(circle at 30% 20%, #051220, #010409)",
-          borderRadius: "32px",
-          border: "1px solid rgba(0, 242, 255, 0.6)",
-          boxShadow: "0 20px 35px -8px black, inset 0 0 25px rgba(0,255,255,0.1)",
-          overflow: "hidden",
-          transform: "translateZ(0)",
-        }}
-      >
-        <div ref={tooltipRef} className="tooltip" />
+      <div ref={tooltipRef} className="tooltip" />
         
         {loading && (
           <div className="loader-overlay">
@@ -627,7 +619,7 @@ const IndiaCyberMap = memo(() => {
         {/* Terminal Panel - Responsive */}
         <div className="terminal-panel">
           <div className="header">
-            <span>⛁ OSINT_FEED</span>
+            <span>⛁ TERMINAL</span>
             <button
               onClick={clearLogs}
               className="clear-btn"
@@ -647,12 +639,11 @@ const IndiaCyberMap = memo(() => {
             <div className="cursor" />
           </div>
         </div>
-      </div>
 
-      <div className="scanlines-container">
-        <div className="scanlines" />
+        <div className="scanlines-container">
+          <div className="scanlines" />
+        </div>
       </div>
-    </div>
   );
 });
 
