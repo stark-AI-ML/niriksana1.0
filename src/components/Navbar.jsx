@@ -1,11 +1,13 @@
 import React from 'react';
-import './Navbar.css'; // or include styles in App.css
+import './Navbar.css'; 
+import Logo from './logo/logo';
 
 const Navbar = () => {
   return (
     <header className="navbar glass-panel corner-brackets">
       <div className="logo">
-        <span className="glow-text">[OSINT_GRID]</span>
+        <span>Grudah</span>
+          <Logo></Logo>
       </div>
       <nav className="nav-links">
         <a href="#">DASHBOARD</a>

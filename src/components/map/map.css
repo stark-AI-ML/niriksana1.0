@@ -1,0 +1,70 @@
+/* CSS Variables – easily change color scheme */
+:root {
+  --bg-wrapper: #0a0a14;
+  --bg-svg: #0a0a14;
+  --state-fill: #424242;
+  --state-stroke: #2c3e50;
+  --state-stroke-hover: white;
+  --state-fill-hover: #5a6e8a;
+  --tooltip-bg: rgba(0, 0, 0, 0.85);
+  --tooltip-border: #0ff;
+  --tooltip-color: #0ff;
+  --tooltip-font: monospace;
+}
+
+.wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--bg-wrapper);
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  padding: 10px;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--bg-svg);
+  border-radius: 16px;
+}
+
+.state {
+  stroke: var(--state-stroke);
+  stroke-width: 1.2;
+  transition: fill 0.2s, stroke 0.2s;
+  cursor: pointer;
+}
+
+.state:hover {
+  fill: var(--state-fill-hover) !important;
+  stroke: var(--state-stroke-hover);
+  stroke-width: 1.8;
+}
+
+.tooltip {
+  position: fixed;
+  background: var(--tooltip-bg);
+  backdrop-filter: blur(8px);
+  color: var(--tooltip-color);
+  padding: 6px 12px;
+  border-left: 3px solid var(--tooltip-border);
+  border-radius: 6px;
+  font-family: var(--tooltip-font);
+  font-size: 0.9rem;
+  pointer-events: none;
+  z-index: 1000;
+  white-space: nowrap;
+  transition: opacity 0.1s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .tooltip {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+  }
+}

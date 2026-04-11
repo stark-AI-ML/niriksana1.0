@@ -15,13 +15,7 @@ const RightSidebar = () => {
     <aside className="sidebar right glass-panel corner-brackets">
       <h3>[TERMINAL_LOG]</h3>
       <div className="log-container">
-        {logs.map((log, idx) => (
-          <div key={idx} className={`log-entry ${log.critical ? 'critical' : ''}`}>
-            <span className="log-time">[{log.time}]</span>
-            <span className={`log-type ${log.type.toLowerCase()}`}>{log.type}</span>
-            <span className="log-msg">{log.msg}</span>
-          </div>
-        ))}
+       
         <div className="log-input-line">
           <span className="prompt">&gt;</span>
           <span className="cursor-blink">_</span>
