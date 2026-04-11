@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback, memo } from 'react';
 import * as d3 from "d3";
+import { useNiriksana } from '../../context/NiriksanaContext';
 
 
 const GEOJSON_URL =
@@ -32,6 +33,7 @@ function pruneGeoJSON(rawGeoJson) {
 // MAIN COMPONENT
 // -----------------------------------------------------------------------------
 const IndiaCyberMap = memo(() => {
+  const { selectedStates, toggleState: contextToggleState } = useNiriksana();
   // ---------- State that may re-render (only logs and loading) ----------
   const [logs, setLogs] = useState([
     "[BOOT] neural map interface v3.0 — low latency mode",
@@ -44,7 +46,7 @@ const IndiaCyberMap = memo(() => {
   const svgRef = useRef(null);
   const tooltipRef = useRef(null);
   const lastHoveredStateRef = useRef(null);
-  const selectedStatesSetRef = useRef(new Set());
+  const selectedStatesSetRef = useRef(new Set(['Uttar Pradesh']));
   const pathElementsRef = useRef(null);
   const pendingTooltipMoveRef = useRef(false);
 
@@ -188,6 +190,8 @@ const IndiaCyberMap = memo(() => {
           addLog(`${stateName} :: MARKED ACTIVE TRACKING | priority high`, "click");
         }
         updateSelectedClasses();
+        // Sync with context
+        contextToggleState(stateName);
         if (navigator.vibrate) navigator.vibrate(20);
       };
 
@@ -594,6 +598,13 @@ const IndiaCyberMap = memo(() => {
       document.head.removeChild(style);
     };
   }, []);
+
+  // ---------- Sync internal ref with context (context → ref for D3 visual classes) ----------
+  useEffect(() => {
+    const newSet = new Set(selectedStates);
+    selectedStatesSetRef.current = newSet;
+    updateSelectedClasses();
+  }, [selectedStates, updateSelectedClasses]);
 
   // ---------- Render (only terminal panel re-renders on state change) ----------
   return (

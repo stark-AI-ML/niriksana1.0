@@ -1,0 +1,274 @@
+/* ═══════════════════════════════════════════════
+   INSIGHTS SELECTED STATES BAR
+   Standalone top bar for tracked state badges
+   ═══════════════════════════════════════════════ */
+
+.selected-states-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, rgba(10, 14, 39, 0.92) 0%, rgba(26, 37, 64, 0.92) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle top accent line */
+.selected-states-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(0, 243, 255, 0.6) 30%,
+    rgba(168, 85, 247, 0.6) 70%,
+    transparent 100%
+  );
+}
+
+/* Header row */
+.ssb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ssb-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ssb-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px rgba(0, 243, 255, 0.5);
+  animation: ssbPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes ssbPulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px rgba(0, 243, 255, 0.5); }
+  50% { opacity: 0.6; box-shadow: 0 0 4px rgba(0, 243, 255, 0.3); }
+}
+
+.ssb-title {
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin: 0;
+  font-weight: 600;
+}
+
+.ssb-count {
+  background: rgba(0, 243, 255, 0.15);
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  color: var(--accent-cyan);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 3px;
+  min-width: 22px;
+  text-align: center;
+  font-family: 'Courier New', monospace;
+}
+
+/* Mode toggle */
+.ssb-mode-toggle {
+  display: flex;
+  gap: 0.3rem;
+  background: rgba(10, 14, 39, 0.6);
+  border-radius: 5px;
+  padding: 3px;
+  border: 1px solid rgba(0, 243, 255, 0.08);
+}
+
+.ssb-mode-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 0.3rem 0.7rem;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ssb-mode-btn:hover {
+  color: var(--text-secondary);
+  background: rgba(0, 243, 255, 0.05);
+}
+
+.ssb-mode-btn.active {
+  background: rgba(0, 243, 255, 0.15);
+  border-color: rgba(0, 243, 255, 0.4);
+  color: var(--accent-cyan);
+  box-shadow: 0 0 6px rgba(0, 243, 255, 0.15);
+}
+
+/* States display */
+.ssb-states-display {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.3rem;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 243, 255, 0.3) rgba(26, 37, 64, 0.6);
+}
+
+.ssb-states-display::-webkit-scrollbar {
+  height: 4px;
+}
+
+.ssb-states-display::-webkit-scrollbar-track {
+  background: rgba(26, 37, 64, 0.6);
+  border-radius: 10px;
+}
+
+.ssb-states-display::-webkit-scrollbar-thumb {
+  background: rgba(0, 243, 255, 0.3);
+  border-radius: 10px;
+}
+
+.ssb-states-display::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 243, 255, 0.5);
+}
+
+/* Badges */
+.ssb-badges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
+}
+
+.ssb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(0, 243, 255, 0.08);
+  border: 1px solid rgba(0, 243, 255, 0.25);
+  padding: 0.45rem 0.85rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: var(--accent-cyan);
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+  animation: ssbBadgeIn 0.3s ease-out both;
+}
+
+@keyframes ssbBadgeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ssb-badge:hover {
+  background: rgba(0, 243, 255, 0.14);
+  border-color: rgba(0, 243, 255, 0.5);
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.ssb-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  flex-shrink: 0;
+}
+
+/* Empty state */
+.ssb-empty {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.4rem 0;
+}
+
+.ssb-empty-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--text-dim);
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.ssb-empty-text {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  font-style: italic;
+  letter-spacing: 0.3px;
+}
+
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .selected-states-bar {
+    padding: 0.8rem 1rem;
+    gap: 0.6rem;
+  }
+
+  .ssb-header {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .ssb-title {
+    font-size: 0.7rem;
+  }
+
+  .ssb-badge {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .selected-states-bar {
+    padding: 0.6rem 0.8rem;
+    gap: 0.5rem;
+  }
+
+  .ssb-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .ssb-badge {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.65rem;
+  }
+
+  .ssb-count {
+    font-size: 0.65rem;
+    padding: 0.15rem 0.4rem;
+  }
+}

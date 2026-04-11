@@ -1,6 +1,6 @@
 .insights-top-bar {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 1.5rem;
   padding: 1.5rem;
   background: linear-gradient(135deg, rgba(10, 14, 39, 0.9) 0%, rgba(26, 37, 64, 0.9) 100%);
@@ -8,12 +8,42 @@
   border: 1px solid var(--border-color);
   border-radius: 8px;
   box-shadow: var(--shadow-md);
+  flex-shrink: 0;
+}
+
+.top-bar-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
 }
 
 .top-bar-section {
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
+}
+
+.top-bar-section.full-width {
+  width: 100%;
+}
+
+.state-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.state-count {
+  background: rgba(0, 243, 255, 0.15);
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  color: var(--accent-cyan);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.6rem;
+  border-radius: 3px;
+  min-width: 24px;
+  text-align: center;
 }
 
 .section-title {
@@ -24,6 +54,104 @@
   text-transform: uppercase;
   margin: 0;
   font-weight: 600;
+}
+
+/* Tracked States Display */
+.tracked-states-display {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.5rem;
+  scroll-behavior: smooth;
+  
+  /* Scrollbar styling */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 243, 255, 0.3) rgba(26, 37, 64, 0.6);
+}
+
+.tracked-states-display::-webkit-scrollbar {
+  height: 6px;
+}
+
+.tracked-states-display::-webkit-scrollbar-track {
+  background: rgba(26, 37, 64, 0.6);
+  border-radius: 10px;
+}
+
+.tracked-states-display::-webkit-scrollbar-thumb {
+  background: rgba(0, 243, 255, 0.3);
+  border-radius: 10px;
+}
+
+.tracked-states-display::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 243, 255, 0.5);
+}
+
+.no-states {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+.selected-states {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
+}
+
+.state-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(0, 243, 255, 0.1);
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  padding: 0.5rem 0.9rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: var(--accent-cyan);
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.state-badge:hover {
+  background: rgba(0, 243, 255, 0.15);
+  border-color: rgba(0, 243, 255, 0.5);
+  box-shadow: 0 0 8px rgba(0, 243, 255, 0.2);
+}
+
+.mode-toggle {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+}
+
+.mode-btn {
+  background: rgba(26, 37, 64, 0.6);
+  border: 1px solid rgba(0, 243, 255, 0.15);
+  border-radius: 4px;
+  padding: 0.35rem 0.7rem;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mode-btn:hover {
+  border-color: rgba(0, 243, 255, 0.4);
+  color: var(--text-secondary);
+}
+
+.mode-btn.active {
+  background: rgba(0, 243, 255, 0.15);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  box-shadow: 0 0 8px rgba(0, 243, 255, 0.2);
 }
 
 /* State Selector */
@@ -64,25 +192,7 @@
   flex-shrink: 0;
 }
 
-.selected-states {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.6rem;
-}
 
-.state-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: rgba(0, 243, 255, 0.1);
-  border: 1px solid rgba(0, 243, 255, 0.3);
-  padding: 0.4rem 0.8rem;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  color: var(--accent-cyan);
-  font-weight: 600;
-}
 
 .remove-state {
   background: none;
@@ -170,75 +280,102 @@
 }
 
 /* Mandi Prices */
-.mandi-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
-  gap: 0.8rem;
+.mandi-prices {
+  width: 100%;
 }
 
-.mandi-item {
-  background: rgba(26, 37, 64, 0.6);
+.price-info-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.crop-info-card {
+  background: rgba(0, 243, 255, 0.08);
   border: 1px solid rgba(0, 243, 255, 0.2);
   border-radius: 6px;
   padding: 0.8rem;
   text-align: center;
-  transition: var(--transition);
+  transition: all 0.3s ease;
 }
 
-.mandi-item:hover {
-  border-color: rgba(0, 243, 255, 0.5);
-  background: rgba(26, 37, 64, 0.8);
+.crop-info-card:hover {
+  background: rgba(0, 243, 255, 0.12);
+  border-color: rgba(0, 243, 255, 0.4);
+  box-shadow: 0 0 12px rgba(0, 243, 255, 0.15);
 }
 
-.mandi-crop {
+.crop-name {
   font-size: 0.7rem;
   color: var(--text-dim);
-  margin-bottom: 0.4rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-}
-
-.mandi-price {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--accent-cyan);
   margin-bottom: 0.4rem;
-  font-family: 'Courier New', monospace;
+  font-weight: 600;
 }
 
-.mandi-change {
+.crop-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  font-family: 'Courier New', monospace;
+  margin-bottom: 0.3rem;
+}
+
+.crop-change {
   font-size: 0.75rem;
   font-weight: 600;
 }
 
-.mandi-change.up {
+.crop-change.up {
   color: #00ff88;
 }
 
-.mandi-change.down {
+.crop-change.down {
   color: #ff6b6b;
 }
 
 /* Petrol Info */
-.petrol-card {
-  background: rgba(26, 37, 64, 0.6);
+.petrol-info {
+  width: 100%;
+}
+
+.price-info-card-full {
+  background: rgba(0, 243, 255, 0.08);
   border: 1px solid rgba(0, 243, 255, 0.2);
   border-radius: 6px;
   padding: 1rem;
   text-align: center;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
 }
 
-.petrol-price {
-  font-size: 1.2rem;
+.price-info-card-full:hover {
+  background: rgba(0, 243, 255, 0.12);
+  border-color: rgba(0, 243, 255, 0.4);
+  box-shadow: 0 0 12px rgba(0, 243, 255, 0.15);
+}
+
+.petrol-value {
+  font-size: 1.4rem;
   font-weight: 700;
-  color: var(--accent-cyan);
+  color: #ff6b9d;
   font-family: 'Courier New', monospace;
   margin-bottom: 0.4rem;
 }
 
-.petrol-change {
+.petrol-change-full {
   font-size: 0.85rem;
   font-weight: 600;
+}
+
+.petrol-change-full.up {
+  color: #00ff88;
+}
+
+.petrol-change-full.down {
+  color: #ff6b6b;
 }
 
 /* Actions */
@@ -323,17 +460,125 @@
 }
 
 /* Responsive */
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
   .insights-top-bar {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
-    padding: 1rem;
+    gap: 1.2rem;
+    padding: 1.2rem;
+  }
+  
+  .top-bar-info-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .price-info-row {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
 @media (max-width: 768px) {
   .insights-top-bar {
+    gap: 1rem;
+    padding: 1rem;
+  }
+  
+  .top-bar-info-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .state-header {
+    gap: 0.8rem;
+  }
+  
+  .section-title {
+    font-size: 0.7rem;
+  }
+  
+  .state-badge {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.7rem;
+  }
+
+  .price-info-row {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+  }
+
+  .crop-info-card {
+    padding: 0.6rem;
+  }
+
+  .crop-value {
+    font-size: 0.9rem;
+  }
+
+  .petrol-value {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .insights-top-bar {
+    gap: 0.8rem;
+    padding: 0.8rem;
+  }
+  
+  .top-bar-info-grid {
     grid-template-columns: 1fr;
     gap: 0.8rem;
+  }
+  
+  .state-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .state-count {
+    align-self: flex-start;
+  }
+  
+  .tracked-states-display {
+    padding-bottom: 0.3rem;
+  }
+  
+  .state-badge {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.65rem;
+  }
+
+  .price-info-row {
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .crop-info-card {
+    padding: 0.5rem;
+  }
+
+  .crop-name {
+    font-size: 0.65rem;
+  }
+
+  .crop-value {
+    font-size: 0.8rem;
+  }
+
+  .crop-change {
+    font-size: 0.65rem;
+  }
+
+  .price-info-card-full {
+    padding: 0.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .petrol-value {
+    font-size: 1rem;
+  }
+
+  .petrol-change-full {
+    font-size: 0.75rem;
   }
 }

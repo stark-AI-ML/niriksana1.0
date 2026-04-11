@@ -1,8 +1,10 @@
 import React, { memo, useState } from 'react';
 import './InsightsPanel.css';
+import { useNiriksana } from '../../context/NiriksanaContext';
 
-const InsightsLeftPanel = memo(({ selectedStates, activeGraphType, setActiveGraphType }) => {
-  const [expandedSection, setExpandedSection] = useState('overview');
+const InsightsLeftPanel = memo(() => {
+  const { selectedStates, activeGraphType, setActiveGraphType } = useNiriksana();
+  const [expandedSection, setExpandedSection] = useState('economy');
 
   const sections = [
     {
@@ -11,7 +13,8 @@ const InsightsLeftPanel = memo(({ selectedStates, activeGraphType, setActiveGrap
       items: [
         { id: 'population', label: 'Population Stats', icon: '👥' },
         { id: 'area', label: 'Area & Geography', icon: '🗺️' },
-        { id: 'climate', label: 'Climate Data', icon: '🌡️' }
+        { id: 'climate', label: 'Climate Data', icon: '🌡️' },
+        { id: 'religion', label: 'Religion Demographics', icon: '🛕' },
       ]
     },
     {

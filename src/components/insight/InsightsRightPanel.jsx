@@ -1,7 +1,9 @@
 import React, { memo, useState } from 'react';
 import './InsightsPanel.css';
+import { useNiriksana } from '../../context/NiriksanaContext';
 
-const InsightsRightPanel = memo(({ selectedStates, onStateChange }) => {
+const InsightsRightPanel = memo(() => {
+  const { selectedStates } = useNiriksana();
   const [showCompareDropdown, setShowCompareDropdown] = useState(false);
   const [showFeaturesDropdown, setShowFeaturesDropdown] = useState(false);
   const [aiQuery, setAiQuery] = useState('');
@@ -28,7 +30,6 @@ const InsightsRightPanel = memo(({ selectedStates, onStateChange }) => {
     if (aiQuery.trim()) {
       setShowAiResults(true);
       console.log('AI Search Query:', aiQuery);
-      // TODO: Integrate with AI backend
     }
   };
 
@@ -40,7 +41,6 @@ const InsightsRightPanel = memo(({ selectedStates, onStateChange }) => {
   const handleFeatureClick = (id) => {
     console.log('Feature clicked:', id);
     setShowFeaturesDropdown(false);
-    // TODO: Handle feature click logic
   };
 
   return (

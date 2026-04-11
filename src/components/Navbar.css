@@ -9,6 +9,8 @@
   border-bottom: 1px solid var(--border-color);
   box-shadow: var(--shadow-md);
   gap: 1.5rem;
+  position: relative;
+  z-index: 200;
 }
 
 .navbar-right {
@@ -70,8 +72,13 @@
 }
 
 @keyframes shimmer {
-  0% { left: -100%; }
-  100% { left: 200%; }
+  0% {
+    left: -100%;
+  }
+
+  100% {
+    left: 200%;
+  }
 }
 
 .search-wrapper:focus-within {
@@ -207,6 +214,144 @@
   box-shadow: inset 0 0 12px rgba(0, 243, 255, 0.3);
 }
 
+/* State count badge on insights button */
+.state-count-badge {
+  background: var(--accent-cyan);
+  color: #0a0e27;
+  font-size: 0.6rem;
+  font-weight: 900;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  line-height: 1;
+  box-shadow: 0 0 6px rgba(0, 243, 255, 0.6);
+}
+
+/* Quick Data Selector */
+.data-selector-wrapper {
+  position: relative;
+}
+
+.data-selector-btn {
+  background: rgba(2, 8, 18, 0.85);
+  border: 1px solid rgba(0, 243, 255, 0.4);
+  border-radius: 4px;
+  color: #00f3ff;
+  height: 36px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 0 6px rgba(0, 243, 255, 0.05);
+  text-transform: uppercase;
+}
+
+.data-selector-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  filter: drop-shadow(0 0 2px #00f3ff);
+}
+
+.data-selector-btn:hover {
+  background: rgba(0, 243, 255, 0.1);
+  border-color: #00f3ff;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(0, 243, 255, 0.4), inset 0 0 8px rgba(0, 243, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.dropdown-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+}
+
+.data-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 180px;
+  background: rgba(5, 10, 25, 0.98);
+  border: 1px solid rgba(0, 243, 255, 0.35);
+  border-radius: 6px;
+  overflow: hidden;
+  z-index: 10001;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.9), 0 0 20px rgba(0, 243, 255, 0.1);
+  backdrop-filter: blur(14px);
+  animation: dropdownSlide 0.15s ease-out;
+}
+
+@keyframes dropdownSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.data-dropdown-header {
+  padding: 0.6rem 1rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  letter-spacing: 1.5px;
+  border-bottom: 1px solid rgba(0, 243, 255, 0.15);
+  text-transform: uppercase;
+}
+
+.data-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: none;
+  border: none;
+  padding: 0.65rem 1rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-family: 'Courier New', monospace;
+  transition: all 0.15s ease;
+  border-bottom: 1px solid rgba(0, 243, 255, 0.06);
+  text-align: left;
+}
+
+.data-option:last-child {
+  border-bottom: none;
+}
+
+.data-option:hover {
+  background: rgba(0, 243, 255, 0.1);
+  color: var(--accent-cyan);
+  padding-left: 1.3rem;
+}
+
+.data-option-icon {
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.data-option-label {
+  flex: 1;
+}
+
 .status {
   display: flex;
   align-items: center;
@@ -234,10 +379,13 @@
 }
 
 @keyframes pulse {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 1;
     transform: scale(1);
   }
+
   50% {
     opacity: 0.6;
     transform: scale(1.2);
@@ -296,6 +444,20 @@
     height: 16px;
     margin: 0;
   }
+
+  .data-selector-btn .btn-text {
+    display: none;
+  }
+
+  .data-selector-btn {
+    padding: 0;
+    width: 36px;
+    height: 36px;
+  }
+
+  .state-count-badge {
+    display: none;
+  }
 }
 
 /* Mobile */
@@ -341,5 +503,21 @@
   .insights-btn svg {
     width: 14px;
     height: 14px;
+  }
+
+  .data-selector-btn {
+    width: 32px;
+    height: 32px;
+    order: 1;
+  }
+
+  .data-selector-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .data-dropdown {
+    right: -40px;
+    min-width: 160px;
   }
 }

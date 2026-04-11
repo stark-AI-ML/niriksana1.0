@@ -1,10 +1,13 @@
-import React, { memo, useState } from 'react';
+import React, { memo, useState, useCallback } from 'react';
 import './Navbar.css'; 
 import Logo from './logo/logo';
+import { useNiriksana, QUICK_DATA_OPTIONS } from '../context/NiriksanaContext';
 
-const Navbar = memo(() => {
+const Navbar = memo(({ onInsightsClick }) => {
+  const { selectedStates, setActiveGraphType } = useNiriksana();
   const [searchQuery, setSearchQuery] = useState('');
   const [showSearchResults, setShowSearchResults] = useState(false);
+  const [showDataDropdown, setShowDataDropdown] = useState(false);
 
   const handleSearch = (e) => {
     const query = e.target.value;
@@ -17,12 +20,20 @@ const Navbar = memo(() => {
     setShowSearchResults(false);
   };
 
-  const handleInsightsClick = () => {
-    const mainContent = document.querySelector('.main-content');
-    if (mainContent) {
-      mainContent.scrollBy({ top: 200, behavior: 'smooth' });
+  const handleInsightsClick = useCallback(() => {
+    if (onInsightsClick) {
+      onInsightsClick();
     }
-  };
+  }, [onInsightsClick]);
+
+  const handleDataSelect = useCallback((dataId) => {
+    setActiveGraphType(dataId);
+    setShowDataDropdown(false);
+    // Auto-scroll to insights
+    if (onInsightsClick) {
+      onInsightsClick();
+    }
+  }, [setActiveGraphType, onInsightsClick]);
 
   return (
     <header className="navbar glass-panel corner-brackets">
@@ -57,11 +68,51 @@ const Navbar = memo(() => {
       </div>
 
       <div className="navbar-right">
+        {/* Quick Data Selector */}
+        <div className="data-selector-wrapper">
+          <button
+            className="data-selector-btn"
+            onClick={() => setShowDataDropdown(!showDataDropdown)}
+            title="Quick Data View"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span className="btn-text">DATA</span>
+          </button>
+
+          {showDataDropdown && (
+            <>
+              <div className="dropdown-backdrop" onClick={() => setShowDataDropdown(false)} />
+              <div className="data-dropdown">
+                <div className="data-dropdown-header">QUICK DATA VIEW</div>
+                {QUICK_DATA_OPTIONS.map(option => (
+                  <button
+                    key={option.id}
+                    className="data-option"
+                    onClick={() => handleDataSelect(option.id)}
+                  >
+                    <span className="data-option-icon">{option.icon}</span>
+                    <span className="data-option-label">{option.label}</span>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+
+        {/* Insights Button */}
         <button className="insights-btn" onClick={handleInsightsClick} title="View Insights">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
           </svg>
           <span className="btn-text">INSIGHTS</span>
+          {selectedStates.length > 0 && (
+            <span className="state-count-badge">{selectedStates.length}</span>
+          )}
         </button>
 
         <div className="status">

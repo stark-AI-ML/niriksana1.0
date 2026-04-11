@@ -1,152 +1,373 @@
-import React, { memo, useMemo } from 'react';
+import React, { memo, useMemo, useState, useCallback } from 'react';
+import {
+  LineChart,
+  Line,
+  BarChart,
+  Bar,
+  AreaChart,
+  Area,
+  ComposedChart,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer
+} from 'recharts';
 import './InsightsMainContent.css';
+import { useNiriksana } from '../../context/NiriksanaContext';
+import { generateGraphData, generateStatistics, formatDataForExport } from './utils/graphData';
+import { exportAsImage, exportAsPDF, exportAsJSON, printGraph } from './utils/exportUtils';
 
-const InsightsMainContent = memo(({ selectedStates, activeGraphType }) => {
-  // Mock data for different graph types
-  const mockGraphData = useMemo(() => ({
-    'population': {
-      title: 'Population Statistics',
-      icon: '👥',
-      description: 'Population trends and demographics'
-    },
-    'crop-yield': {
-      title: 'Crop Yield Trends',
-      icon: '🌾',
-      description: 'Agricultural productivity over time'
-    },
-    'gdp': {
-      title: 'GDP Growth',
-      icon: '📈',
-      description: 'Economic growth indicators'
-    },
-    'mandi': {
-      title: 'Mandi Prices',
-      icon: '🏪',
-      description: 'Agricultural market prices'
-    },
-    'default': {
-      title: 'Economic Overview',
-      icon: '📊',
-      description: 'General economic indicators for India'
+const STATE_COLORS = [
+  '#00f3ff', '#a855f7', '#ec4899', '#22ff22', '#ff9f43',
+  '#00cec9', '#6c5ce7', '#fd79a8', '#55efc4', '#fdcb6e',
+];
+
+const InsightsMainContent = memo(() => {
+  const { selectedStates, activeGraphType } = useNiriksana();
+  const [showExportMenu, setShowExportMenu] = useState(false);
+  const [showFullPreview, setShowFullPreview] = useState(false);
+  const [selectedChartType, setSelectedChartType] = useState('line');
+  const [timeRange, setTimeRange] = useState(12);
+
+  const graphData = useMemo(() => {
+    return generateGraphData(activeGraphType, selectedStates, timeRange);
+  }, [activeGraphType, selectedStates, timeRange]);
+
+  const statistics = useMemo(() => {
+    return generateStatistics(graphData.data, selectedStates);
+  }, [graphData.data, selectedStates]);
+
+  const CustomTooltip = useCallback(({ active, payload, label }) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="custom-tooltip">
+          <p className="tooltip-label">{label}</p>
+          {payload.map((entry, index) => (
+            <p key={index} style={{ color: entry.color }}>
+              {entry.name}: {typeof entry.value === 'number' ? entry.value.toLocaleString() : entry.value}
+            </p>
+          ))}
+        </div>
+      );
     }
-  }), []);
+    return null;
+  }, []);
 
-  const currentGraph = mockGraphData[activeGraphType] || mockGraphData['default'];
+  // Multi-state line rendering
+  const renderMultiStateLines = () => {
+    return selectedStates.map((state, idx) => (
+      <Line
+        key={state}
+        type="monotone"
+        dataKey={state}
+        stroke={STATE_COLORS[idx % STATE_COLORS.length]}
+        strokeWidth={2}
+        dot={{ fill: STATE_COLORS[idx % STATE_COLORS.length], r: 3 }}
+        activeDot={{ r: 5 }}
+        isAnimationActive={true}
+        animationDuration={800}
+      />
+    ));
+  };
 
-  const renderGraphPlaceholder = () => (
-    <div className="graph-placeholder">
-      <div className="graph-header">
-        <span className="graph-icon">{currentGraph.icon}</span>
-        <div className="graph-info">
-          <h3 className="graph-title">{currentGraph.title}</h3>
-          <p className="graph-description">{currentGraph.description}</p>
-        </div>
-      </div>
-      <div className="graph-canvas">
-        {/* SVG Graph Placeholder */}
-        <svg className="sample-chart" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet">
-          {/* Grid lines */}
-          {[...Array(5)].map((_, i) => (
-            <g key={`grid-h-${i}`}>
-              <line x1="0" y1={i * 50} x2="400" y2={i * 50} stroke="rgba(0, 243, 255, 0.1)" strokeWidth="1"/>
-              <text x="-5" y={i * 50 + 5} fontSize="10" fill="rgba(0, 243, 255, 0.5)" textAnchor="end">
-                {(5 - i) * 20}%
-              </text>
-            </g>
-          ))}
-          
-          {/* Y-axis */}
-          <line x1="30" y1="0" x2="30" y2="180" stroke="rgba(0, 243, 255, 0.3)" strokeWidth="2"/>
-          {/* X-axis */}
-          <line x1="30" y1="180" x2="400" y2="180" stroke="rgba(0, 243, 255, 0.3)" strokeWidth="2"/>
+  const renderMultiStateBars = () => {
+    return selectedStates.map((state, idx) => (
+      <Bar
+        key={state}
+        dataKey={state}
+        fill={STATE_COLORS[idx % STATE_COLORS.length]}
+        opacity={0.8}
+      />
+    ));
+  };
 
-          {/* Sample line chart */}
-          <polyline
-            points="30,140 80,110 130,90 180,100 230,80 280,60 330,70 380,50"
-            fill="none"
-            stroke="url(#gradient)"
-            strokeWidth="2"
-            vectorEffect="non-scaling-stroke"
-          />
-          
-          {/* Gradient definition */}
-          <defs>
-            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" style={{ stopColor: '#00f3ff', stopOpacity: 1 }} />
-              <stop offset="100%" style={{ stopColor: '#a855f7', stopOpacity: 1 }} />
-            </linearGradient>
-          </defs>
+  const renderMultiStateAreas = () => {
+    return selectedStates.map((state, idx) => (
+      <Area
+        key={state}
+        type="monotone"
+        dataKey={state}
+        stroke={STATE_COLORS[idx % STATE_COLORS.length]}
+        fill={STATE_COLORS[idx % STATE_COLORS.length]}
+        fillOpacity={0.15}
+        strokeWidth={2}
+      />
+    ));
+  };
 
-          {/* Data points */}
-          {[30, 80, 130, 180, 230, 280, 330, 380].map((x, i) => {
-            const y = [140, 110, 90, 100, 80, 60, 70, 50][i];
-            return (
-              <circle
-                key={`point-${i}`}
-                cx={x}
-                cy={y}
-                r="3"
-                fill="#00f3ff"
-                strokeWidth="2"
-                stroke="rgba(10, 14, 39, 0.9)"
-              />
-            );
-          })}
+  const renderChart = (height = 350) => {
+    const isMulti = selectedStates.length > 1;
+    const chartMargin = { top: 5, right: 30, left: 10, bottom: 5 };
 
-          {/* Labels */}
-          {['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8'].map((label, i) => (
-            <text
-              key={`label-${i}`}
-              x={30 + i * 50}
-              y="195"
-              fontSize="10"
-              fill="rgba(0, 243, 255, 0.5)"
-              textAnchor="middle"
-            >
-              {label}
-            </text>
-          ))}
-        </svg>
-      </div>
-      <div className="graph-footer">
-        <div className="stat">
-          <span className="stat-label">Average:</span>
-          <span className="stat-value">68.5%</span>
-        </div>
-        <div className="stat">
-          <span className="stat-label">Peak:</span>
-          <span className="stat-value">85.3%</span>
-        </div>
-        <div className="stat">
-          <span className="stat-label">Low:</span>
-          <span className="stat-value">42.1%</span>
-        </div>
-      </div>
-    </div>
-  );
+    switch (selectedChartType) {
+      case 'bar':
+        return (
+          <ResponsiveContainer width="100%" height={height}>
+            <BarChart data={graphData.data} margin={chartMargin}>
+              <defs>
+                <linearGradient id="colorBar" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#00f3ff" stopOpacity={0.8} />
+                  <stop offset="95%" stopColor="#a855f7" stopOpacity={0.3} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(0, 243, 255, 0.1)" />
+              <XAxis dataKey="period" stroke="rgba(0, 243, 255, 0.5)" tick={{ fontSize: 11 }} />
+              <YAxis stroke="rgba(0, 243, 255, 0.5)" tick={{ fontSize: 11 }} />
+              <Tooltip content={<CustomTooltip />} />
+              <Legend />
+              {isMulti ? renderMultiStateBars() : <Bar dataKey="value" fill="url(#colorBar)" name={selectedStates[0] || 'Value'} />}
+            </BarChart>
+          </ResponsiveContainer>
+        );
+
+      case 'area':
+        return (
+          <ResponsiveContainer width="100%" height={height}>
+            <AreaChart data={graphData.data} margin={chartMargin}>
+              <defs>
+                <linearGradient id="colorArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#00f3ff" stopOpacity={0.8} />
+                  <stop offset="95%" stopColor="#a855f7" stopOpacity={0.1} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(0, 243, 255, 0.1)" />
+              <XAxis dataKey="period" stroke="rgba(0, 243, 255, 0.5)" tick={{ fontSize: 11 }} />
+              <YAxis stroke="rgba(0, 243, 255, 0.5)" tick={{ fontSize: 11 }} />
+              <Tooltip content={<CustomTooltip />} />
+              <Legend />
+              {isMulti ? renderMultiStateAreas() : <Area type="monotone" dataKey="value" stroke="#00f3ff" fill="url(#colorArea)" name={selectedStates[0] || 'Value'} />}
+            </AreaChart>
+          </ResponsiveContainer>
+        );
+
+      case 'composed':
+        return (
+          <ResponsiveContainer width="100%" height={height}>
+            <ComposedChart data={graphData.data} margin={chartMargin}>
+              <defs>
+                <linearGradient id="colorComposed" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#00f3ff" stopOpacity={0.8} />
+                  <stop offset="95%" stopColor="#a855f7" stopOpacity={0.3} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(0, 243, 255, 0.1)" />
+              <XAxis dataKey="period" stroke="rgba(0, 243, 255, 0.5)" tick={{ fontSize: 11 }} />
+              <YAxis stroke="rgba(0, 243, 255, 0.5)" tick={{ fontSize: 11 }} />
+              <Tooltip content={<CustomTooltip />} />
+              <Legend />
+              {isMulti ? (
+                <>
+                  {renderMultiStateBars()}
+                  {renderMultiStateLines()}
+                </>
+              ) : (
+                <>
+                  <Bar dataKey="value" fill="url(#colorComposed)" name={selectedStates[0] || 'Value'} />
+                  <Line type="monotone" dataKey="value" stroke="#00f3ff" strokeWidth={2} dot={{ fill: '#00f3ff', r: 3 }} name="Trend" />
+                </>
+              )}
+            </ComposedChart>
+          </ResponsiveContainer>
+        );
+
+      default: // line
+        return (
+          <ResponsiveContainer width="100%" height={height}>
+            <LineChart data={graphData.data} margin={chartMargin}>
+              <defs>
+                <linearGradient id="colorGradient" x1="0" y1="0" x2="100%" y2="0">
+                  <stop offset="0%" stopColor="#00f3ff" stopOpacity={1} />
+                  <stop offset="100%" stopColor="#a855f7" stopOpacity={1} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(0, 243, 255, 0.1)" />
+              <XAxis dataKey="period" stroke="rgba(0, 243, 255, 0.5)" tick={{ fontSize: 11 }} />
+              <YAxis stroke="rgba(0, 243, 255, 0.5)" tick={{ fontSize: 11 }} />
+              <Tooltip content={<CustomTooltip />} />
+              <Legend />
+              {isMulti ? renderMultiStateLines() : (
+                <Line
+                  type="monotone"
+                  dataKey="value"
+                  stroke="url(#colorGradient)"
+                  strokeWidth={3}
+                  dot={{ fill: '#00f3ff', r: 4 }}
+                  activeDot={{ r: 6 }}
+                  isAnimationActive={true}
+                  animationDuration={800}
+                  name={selectedStates[0] || 'Value'}
+                />
+              )}
+            </LineChart>
+          </ResponsiveContainer>
+        );
+    }
+  };
+
+  const handleExport = async (format) => {
+    const timestamp = new Date().toISOString().split('T')[0];
+    const baseFilename = `niriksana_${graphData.title.replace(/\s+/g, '_')}_${timestamp}`;
+
+    switch (format) {
+      case 'png':
+        await exportAsImage('graph-container', `${baseFilename}.png`);
+        break;
+      case 'pdf':
+        await exportAsPDF('graph-container', `${baseFilename}.pdf`);
+        break;
+      case 'json': {
+        const exportData = formatDataForExport(graphData, statistics, selectedStates);
+        exportAsJSON(exportData, `${baseFilename}.json`);
+        break;
+      }
+      case 'print':
+        printGraph('graph-container');
+        break;
+      default:
+        break;
+    }
+    setShowExportMenu(false);
+  };
 
   return (
     <main className="insights-main glass-panel corner-brackets">
+      {/* Header Section */}
       <div className="main-content-header">
-        <h2 className="main-title">[INSIGHTS_DASHBOARD]</h2>
-        {selectedStates.length > 0 && (
-          <div className="selected-info">
-            <span className="info-label">Analyzing:</span>
-            <span className="info-value">{selectedStates.join(', ')}</span>
+        <div className="header-left">
+          <h2 className="main-title">[INSIGHTS_DASHBOARD]</h2>
+          {selectedStates.length > 0 && (
+            <div className="selected-info">
+              <span className="info-label">Analyzing:</span>
+              <span className="info-value">{selectedStates.join(', ')}</span>
+            </div>
+          )}
+          {selectedStates.length === 0 && (
+            <div className="no-selection">
+              <span className="info-label">No State Selected</span>
+              <span className="info-value">Showing general India data</span>
+            </div>
+          )}
+        </div>
+
+        <div className="header-actions">
+          <button
+            className="action-btn preview-btn"
+            onClick={() => setShowFullPreview(true)}
+            title="Full Preview"
+          >
+            <span className="btn-icon">⛶</span>
+            <span className="btn-label">Preview</span>
+          </button>
+
+          <div className="export-menu-wrapper">
+            <button
+              className="action-btn export-btn"
+              onClick={() => setShowExportMenu(!showExportMenu)}
+              title="Export Graph"
+            >
+              <span className="btn-icon">💾</span>
+              <span className="btn-label">Export</span>
+            </button>
+
+            {showExportMenu && (
+              <div className="export-menu">
+                <button className="export-option" onClick={() => handleExport('png')}>
+                  <span className="option-icon">🖼️</span>
+                  <span className="option-label">Export as PNG</span>
+                </button>
+                <button className="export-option" onClick={() => handleExport('pdf')}>
+                  <span className="option-icon">📄</span>
+                  <span className="option-label">Export as PDF</span>
+                </button>
+                <button className="export-option" onClick={() => handleExport('json')}>
+                  <span className="option-icon">📋</span>
+                  <span className="option-label">Export as JSON</span>
+                </button>
+                <button className="export-option" onClick={() => handleExport('print')}>
+                  <span className="option-icon">🖨️</span>
+                  <span className="option-label">Print</span>
+                </button>
+              </div>
+            )}
           </div>
-        )}
-        {selectedStates.length === 0 && (
-          <div className="no-selection">
-            <span className="info-label">No State Selected</span>
-            <span className="info-value">Showing general India data</span>
-          </div>
-        )}
+        </div>
       </div>
 
-      <div className="content-area">
-        {renderGraphPlaceholder()}
+      {/* Chart Type & Time Range Controls */}
+      <div className="controls-section">
+        <div className="chart-types">
+          <label className="control-label">Chart Type:</label>
+          <div className="chart-buttons">
+            {['line', 'bar', 'area', 'composed'].map(type => (
+              <button
+                key={type}
+                className={`chart-type-btn ${selectedChartType === type ? 'active' : ''}`}
+                onClick={() => setSelectedChartType(type)}
+                title={`${type.charAt(0).toUpperCase() + type.slice(1)} Chart`}
+              >
+                {type === 'line' && '📈'}
+                {type === 'bar' && '📊'}
+                {type === 'area' && '📉'}
+                {type === 'composed' && '⚙️'}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="time-range">
+          <label className="control-label">Data Points:</label>
+          <input
+            type="range"
+            min="6"
+            max="24"
+            value={timeRange}
+            onChange={(e) => setTimeRange(Number(e.target.value))}
+            className="range-slider"
+          />
+          <span className="time-value">{timeRange}</span>
+        </div>
       </div>
 
+      {/* Graph Container */}
+      <div id="graph-container" className="content-area">
+        <div className="graph-placeholder">
+          <div className="graph-header">
+            <span className="graph-icon">{graphData.icon}</span>
+            <div className="graph-info">
+              <h3 className="graph-title">{graphData.title}</h3>
+              <p className="graph-description">{graphData.description}</p>
+            </div>
+          </div>
+
+          <div className="graph-canvas">
+            {renderChart()}
+          </div>
+
+          {/* Statistics Footer */}
+          <div className="graph-footer">
+            <div className="stat">
+              <span className="stat-label">Average:</span>
+              <span className="stat-value">{statistics.average}</span>
+            </div>
+            <div className="stat">
+              <span className="stat-label">Maximum:</span>
+              <span className="stat-value">{statistics.maximum}</span>
+            </div>
+            <div className="stat">
+              <span className="stat-label">Minimum:</span>
+              <span className="stat-value">{statistics.minimum}</span>
+            </div>
+            <div className="stat">
+              <span className="stat-label">Trend:</span>
+              <span className="stat-value trend">{statistics.trend}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Comparison Info */}
       {selectedStates.length > 1 && (
         <div className="comparison-info">
           <h3 className="comparison-title">[COMPARISON_MODE]</h3>
@@ -155,12 +376,36 @@ const InsightsMainContent = memo(({ selectedStates, activeGraphType }) => {
           </p>
           <div className="comparison-metrics">
             <div className="metric">
-              <span className="metric-label">Similarity:</span>
-              <span className="metric-value">68%</span>
+              <span className="metric-label">States Selected:</span>
+              <span className="metric-value">{selectedStates.length}</span>
             </div>
             <div className="metric">
-              <span className="metric-label">Key Differences:</span>
-              <span className="metric-value">4</span>
+              <span className="metric-label">Data Points:</span>
+              <span className="metric-value">{statistics.dataPoints}</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Full Preview Modal */}
+      {showFullPreview && (
+        <div className="fullscreen-modal" onClick={() => setShowFullPreview(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close" onClick={() => setShowFullPreview(false)} title="Close Preview">✕</button>
+            <div className="modal-header">
+              <h2>{graphData.title}</h2>
+              <p>{graphData.description}</p>
+            </div>
+            <div className="modal-chart">
+              {renderChart(500)}
+            </div>
+            <div className="modal-footer">
+              <button className="modal-btn" onClick={() => { handleExport('png'); setShowFullPreview(false); }}>
+                Export as Image
+              </button>
+              <button className="modal-btn" onClick={() => { handleExport('pdf'); setShowFullPreview(false); }}>
+                Export as PDF
+              </button>
             </div>
           </div>
         </div>
