@@ -24,7 +24,7 @@ export default function ReligionComposedChart() {
   const mergedData = mergeForRechart(stateData);
 
   return (
-    <ComposedChart width={800} height={400} data={mergedData}>
+    <ComposedChart width={800} height={800} data={mergedData}>
       <CartesianGrid stroke="#f5f5f5" />
       <XAxis dataKey="year" />
       <YAxis yAxisId="left" />
