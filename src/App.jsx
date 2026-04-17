@@ -6,6 +6,7 @@ import LeftSidebar from './components/LeftSideBar';
 import MainContent from './components/MainComponent';
 import RightSidebar from './components/RightSideBar';
 import InsightPage from './components/insight/InsightPage';
+import ReligionComposedChart from './components/insight/utils/delete';
 
 const App = () => {
   const insightRef = useRef(null);
@@ -55,7 +56,10 @@ const App = () => {
             ↓
           </button>
         </div>
+
+        <ReligionComposedChart></ReligionComposedChart>
       </div>
+      
     </NiriksanaProvider>
   );
 };

@@ -1,0 +1,481 @@
+{
+  "IndiaGDP": {
+    "metadata": {
+      "currencyConversionRate": {
+        "USDINR": 83.0,
+        "source": "Wikipedia Projections",
+        "year": "2023-27"
+      },
+      "unit": "₹ Crore"
+    },
+    "states": [
+      {
+        "stateName": "Maharashtra",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 3645900,
+          "gdpInUSD": 45688.0,
+          "growthRate": 16.0
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 3879800, "gdpInUSD": 46744.6, "growthRate": 6.4 },
+          { "year": "2024-25", "gdpInINR": 4267800, "gdpInUSD": 51419.3, "growthRate": 10.0 },
+          { "year": "2025-26", "gdpInINR": 4939400, "gdpInUSD": 59510.8, "growthRate": 15.7 },
+          { "year": "2026-27", "gdpInINR": 5408600, "gdpInUSD": 65163.9, "growthRate": 9.5 }
+        ]
+      },
+      {
+        "stateName": "Tamil Nadu",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 2393400,
+          "gdpInUSD": 29992.5,
+          "growthRate": 15.5
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 2830000, "gdpInUSD": 34096.4, "growthRate": 18.2 },
+          { "year": "2024-25", "gdpInINR": 3155100, "gdpInUSD": 38013.3, "growthRate": 11.5 },
+          { "year": "2025-26", "gdpInINR": 3567800, "gdpInUSD": 42985.5, "growthRate": 13.1 }
+        ]
+      },
+      {
+        "stateName": "Uttar Pradesh",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 2258000,
+          "gdpInUSD": 28295.7,
+          "growthRate": 14.3
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 2439200, "gdpInUSD": 29388.0, "growthRate": 8.0 },
+          { "year": "2024-25", "gdpInINR": 2699100, "gdpInUSD": 32519.3, "growthRate": 10.7 },
+          { "year": "2025-26", "gdpInINR": 3080000, "gdpInUSD": 37108.4, "growthRate": 14.1 },
+          { "year": "2026-27", "gdpInINR": 3980000, "gdpInUSD": 47951.8, "growthRate": 29.2 }
+        ]
+      },
+      {
+        "stateName": "Gujarat",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 2203400,
+          "gdpInUSD": 27611.5,
+          "growthRate": 14.7
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 2463000, "gdpInUSD": 29674.7, "growthRate": 11.8 },
+          { "year": "2024-25", "gdpInINR": 2790000, "gdpInUSD": 33614.5, "growthRate": 13.3 },
+          { "year": "2025-26", "gdpInINR": 2982000, "gdpInUSD": 35927.7, "growthRate": 6.9 },
+          { "year": "2026-27", "gdpInINR": 3324700, "gdpInUSD": 40056.6, "growthRate": 11.5 }
+        ]
+      },
+      {
+        "stateName": "Karnataka",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 2270000,
+          "gdpInUSD": 28446.1,
+          "growthRate": 14.8
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 2570000, "gdpInUSD": 30963.9, "growthRate": 13.2 },
+          { "year": "2024-25", "gdpInINR": 2809100, "gdpInUSD": 33844.6, "growthRate": 9.3 },
+          { "year": "2025-26", "gdpInINR": 3070100, "gdpInUSD": 36989.2, "growthRate": 9.3 },
+          { "year": "2026-27", "gdpInINR": 3305500, "gdpInUSD": 39825.3, "growthRate": 7.7 }
+        ]
+      },
+      {
+        "stateName": "West Bengal",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 1531800,
+          "gdpInUSD": 19195.5,
+          "growthRate": 15.2
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 1719000, "gdpInUSD": 20710.8, "growthRate": 12.2 },
+          { "year": "2024-25", "gdpInINR": 1880000, "gdpInUSD": 22650.6, "growthRate": 9.4 },
+          { "year": "2025-26", "gdpInINR": 2031800, "gdpInUSD": 24479.5, "growthRate": 8.1 }
+        ]
+      },
+      {
+        "stateName": "Rajasthan",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 1357900,
+          "gdpInUSD": 17016.3,
+          "growthRate": 13.6
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 1570000, "gdpInUSD": 18915.7, "growthRate": 15.6 },
+          { "year": "2024-25", "gdpInINR": 1781100, "gdpInUSD": 21459.0, "growthRate": 13.4 },
+          { "year": "2025-26", "gdpInINR": 1989000, "gdpInUSD": 23963.9, "growthRate": 11.7 },
+          { "year": "2026-27", "gdpInINR": 2152100, "gdpInUSD": 25928.9, "growthRate": 8.2 }
+        ]
+      },
+      {
+        "stateName": "Andhra Pradesh",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 1303500,
+          "gdpInUSD": 16334.6,
+          "growthRate": 13.5
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 1449500, "gdpInUSD": 17463.9, "growthRate": 11.2 },
+          { "year": "2024-25", "gdpInINR": 1641000, "gdpInUSD": 19771.1, "growthRate": 13.2 },
+          { "year": "2025-26", "gdpInINR": 1830000, "gdpInUSD": 22048.2, "growthRate": 11.5 },
+          { "year": "2026-27", "gdpInINR": 1975100, "gdpInUSD": 23796.4, "growthRate": 7.9 }
+        ]
+      },
+      {
+        "stateName": "Telangana",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 1311800,
+          "gdpInUSD": 16438.6,
+          "growthRate": 16.7
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 1400000, "gdpInUSD": 16867.5, "growthRate": 6.7 },
+          { "year": "2024-25", "gdpInINR": 1649000, "gdpInUSD": 19867.5, "growthRate": 17.8 },
+          { "year": "2025-26", "gdpInINR": 1800300, "gdpInUSD": 21690.4, "growthRate": 9.2 },
+          { "year": "2026-27", "gdpInINR": 1961700, "gdpInUSD": 23634.9, "growthRate": 9.0 }
+        ]
+      },
+      {
+        "stateName": "Madhya Pradesh",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 1246500,
+          "gdpInUSD": 15620.3,
+          "growthRate": 14.0
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 1387100, "gdpInUSD": 16712.0, "growthRate": 11.3 },
+          { "year": "2024-25", "gdpInINR": 1522100, "gdpInUSD": 18338.6, "growthRate": 9.7 },
+          { "year": "2025-26", "gdpInINR": 1694500, "gdpInUSD": 20415.7, "growthRate": 11.3 },
+          { "year": "2026-27", "gdpInINR": 1848300, "gdpInUSD": 22268.7, "growthRate": 9.1 }
+        ]
+      },
+      {
+        "stateName": "Kerala",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 1023600,
+          "gdpInUSD": 12827.1,
+          "growthRate": 10.7
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 1130000, "gdpInUSD": 13614.5, "growthRate": 10.4 },
+          { "year": "2024-25", "gdpInINR": 1311400, "gdpInUSD": 15800.0, "growthRate": 16.1 },
+          { "year": "2025-26", "gdpInINR": 1427100, "gdpInUSD": 17194.0, "growthRate": 8.8 }
+        ]
+      },
+      {
+        "stateName": "Haryana",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 984100,
+          "gdpInUSD": 12332.1,
+          "growthRate": 13.3
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 1120000, "gdpInUSD": 13494.0, "growthRate": 13.8 },
+          { "year": "2024-25", "gdpInINR": 1216000, "gdpInUSD": 14650.6, "growthRate": 8.6 },
+          { "year": "2025-26", "gdpInINR": 1347500, "gdpInUSD": 16234.9, "growthRate": 10.8 },
+          { "year": "2026-27", "gdpInINR": 1518200, "gdpInUSD": 18291.6, "growthRate": 12.7 }
+        ]
+      },
+      {
+        "stateName": "Delhi",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 1014700,
+          "gdpInUSD": 12715.5,
+          "growthRate": 15.1
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 1107700, "gdpInUSD": 13345.8, "growthRate": 9.2 },
+          { "year": "2025-26", "gdpInINR": 1327000, "gdpInUSD": 15988.0, "growthRate": 19.8 }
+        ]
+      },
+      {
+        "stateName": "Bihar",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 746400,
+          "gdpInUSD": 9353.4,
+          "growthRate": 15.3
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 859000, "gdpInUSD": 10349.4, "growthRate": 15.1 },
+          { "year": "2024-25", "gdpInINR": 976000, "gdpInUSD": 11759.0, "growthRate": 13.6 },
+          { "year": "2025-26", "gdpInINR": 1097000, "gdpInUSD": 13216.9, "growthRate": 12.4 },
+          { "year": "2026-27", "gdpInINR": 1310000, "gdpInUSD": 15783.1, "growthRate": 19.4 }
+        ]
+      },
+      {
+        "stateName": "Odisha",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 759600,
+          "gdpInUSD": 9518.8,
+          "growthRate": 9.0
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 865000, "gdpInUSD": 10421.7, "growthRate": 13.9 },
+          { "year": "2024-25", "gdpInINR": 926000, "gdpInUSD": 11156.6, "growthRate": 7.1 },
+          { "year": "2025-26", "gdpInINR": 1063000, "gdpInUSD": 12807.2, "growthRate": 14.8 },
+          { "year": "2026-27", "gdpInINR": 1107000, "gdpInUSD": 13337.3, "growthRate": 4.1 }
+        ]
+      },
+      {
+        "stateName": "Punjab",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 681300,
+          "gdpInUSD": 8537.6,
+          "growthRate": 8.5
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 698000, "gdpInUSD": 8409.6, "growthRate": 2.5 },
+          { "year": "2024-25", "gdpInINR": 802700, "gdpInUSD": 9671.1, "growthRate": 15.0 },
+          { "year": "2025-26", "gdpInINR": 891300, "gdpInUSD": 10738.6, "growthRate": 11.0 },
+          { "year": "2026-27", "gdpInINR": 980600, "gdpInUSD": 11814.5, "growthRate": 10.0 }
+        ]
+      },
+      {
+        "stateName": "Assam",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 478800,
+          "gdpInUSD": 6000.0,
+          "growthRate": 16.6
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 570200, "gdpInUSD": 6869.9, "growthRate": 19.1 },
+          { "year": "2024-25", "gdpInINR": 643100, "gdpInUSD": 7748.2, "growthRate": 12.8 },
+          { "year": "2025-26", "gdpInINR": 741600, "gdpInUSD": 8934.9, "growthRate": 15.3 }
+        ]
+      },
+      {
+        "stateName": "Chhattisgarh",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 464400,
+          "gdpInUSD": 5819.5,
+          "growthRate": 13.1
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 509000, "gdpInUSD": 6132.5, "growthRate": 9.6 },
+          { "year": "2024-25", "gdpInINR": 561700, "gdpInUSD": 6767.5, "growthRate": 10.4 },
+          { "year": "2025-26", "gdpInINR": 635000, "gdpInUSD": 7650.6, "growthRate": 13.0 },
+          { "year": "2026-27", "gdpInINR": 709600, "gdpInUSD": 8549.4, "growthRate": 11.7 }
+        ]
+      },
+      {
+        "stateName": "Jharkhand",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 417400,
+          "gdpInUSD": 5230.6,
+          "growthRate": 11.0
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 423300, "gdpInUSD": 5100.0, "growthRate": 1.4 },
+          { "year": "2024-25", "gdpInINR": 470100, "gdpInUSD": 5663.9, "growthRate": 11.1 },
+          { "year": "2025-26", "gdpInINR": 556300, "gdpInUSD": 6702.4, "growthRate": 18.3 },
+          { "year": "2026-27", "gdpInINR": 624900, "gdpInUSD": 7528.9, "growthRate": 12.3 }
+        ]
+      },
+      {
+        "stateName": "Uttarakhand",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 303800,
+          "gdpInUSD": 3807.0,
+          "growthRate": 13.7
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 346200, "gdpInUSD": 4171.1, "growthRate": 14.0 },
+          { "year": "2024-25", "gdpInINR": 394700, "gdpInUSD": 4755.4, "growthRate": 14.0 },
+          { "year": "2025-26", "gdpInINR": 429300, "gdpInUSD": 5172.3, "growthRate": 8.8 }
+        ]
+      },
+      {
+        "stateName": "Jammu and Kashmir",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 220200,
+          "gdpInUSD": 2759.4,
+          "growthRate": 16.8
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 241100, "gdpInUSD": 2904.8, "growthRate": 9.5 },
+          { "year": "2025-26", "gdpInINR": 288400, "gdpInUSD": 3474.7, "growthRate": 19.6 },
+          { "year": "2026-27", "gdpInINR": 315800, "gdpInUSD": 3804.8, "growthRate": 9.5 }
+        ]
+      },
+      {
+        "stateName": "Himachal Pradesh",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 191700,
+          "gdpInUSD": 2402.3,
+          "growthRate": 11.3
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 207400, "gdpInUSD": 2498.8, "growthRate": 8.2 },
+          { "year": "2024-25", "gdpInINR": 227100, "gdpInUSD": 2736.1, "growthRate": 9.5 },
+          { "year": "2025-26", "gdpInINR": 255600, "gdpInUSD": 3079.5, "growthRate": 12.5 },
+          { "year": "2026-27", "gdpInINR": 277500, "gdpInUSD": 3343.4, "growthRate": 8.6 }
+        ]
+      },
+      {
+        "stateName": "Goa",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 89100,
+          "gdpInUSD": 1116.5,
+          "growthRate": 9.7
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 100000, "gdpInUSD": 1204.8, "growthRate": 12.2 },
+          { "year": "2024-25", "gdpInINR": 121300, "gdpInUSD": 1461.4, "growthRate": 21.3 },
+          { "year": "2025-26", "gdpInINR": 139000, "gdpInUSD": 1674.7, "growthRate": 14.6 }
+        ]
+      },
+      {
+        "stateName": "Tripura",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 72300,
+          "gdpInUSD": 906.0,
+          "growthRate": 16.1
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 82600, "gdpInUSD": 995.2, "growthRate": 14.2 },
+          { "year": "2025-26", "gdpInINR": 100800, "gdpInUSD": 1214.5, "growthRate": 22.0 }
+        ]
+      },
+      {
+        "stateName": "Meghalaya",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 46600,
+          "gdpInUSD": 584.0,
+          "growthRate": 15.9
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 46600, "gdpInUSD": 561.4, "growthRate": 0.0 },
+          { "year": "2024-25", "gdpInINR": 53000, "gdpInUSD": 638.6, "growthRate": 13.7 },
+          { "year": "2025-26", "gdpInINR": 66600, "gdpInUSD": 802.4, "growthRate": 25.7 },
+          { "year": "2026-27", "gdpInINR": 76300, "gdpInUSD": 919.3, "growthRate": 14.6 }
+        ]
+      },
+      {
+        "stateName": "Puducherry",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 44700,
+          "gdpInUSD": 560.2,
+          "growthRate": 9.3
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 47900, "gdpInUSD": 577.1, "growthRate": 7.2 },
+          { "year": "2024-25", "gdpInINR": 52700, "gdpInUSD": 634.9, "growthRate": 10.0 }
+        ]
+      },
+      {
+        "stateName": "Sikkim",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 42700,
+          "gdpInUSD": 535.1,
+          "growthRate": 13.6
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 48900, "gdpInUSD": 589.2, "growthRate": 14.5 },
+          { "year": "2024-25", "gdpInINR": 52600, "gdpInUSD": 633.7, "growthRate": 7.6 },
+          { "year": "2025-26", "gdpInINR": 57000, "gdpInUSD": 686.7, "growthRate": 8.4 }
+        ]
+      },
+      {
+        "stateName": "Manipur",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 40200,
+          "gdpInUSD": 503.8,
+          "growthRate": 14.9
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 45100, "gdpInUSD": 543.4, "growthRate": 12.2 },
+          { "year": "2024-25", "gdpInINR": 49900, "gdpInUSD": 601.2, "growthRate": 10.6 }
+        ]
+      },
+      {
+        "stateName": "Nagaland",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 37200,
+          "gdpInUSD": 466.2,
+          "growthRate": 15.2
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 37300, "gdpInUSD": 449.4, "growthRate": 0.3 },
+          { "year": "2024-25", "gdpInINR": 47400, "gdpInUSD": 571.1, "growthRate": 27.1 },
+          { "year": "2025-26", "gdpInINR": 55000, "gdpInUSD": 662.7, "growthRate": 16.0 }
+        ]
+      },
+      {
+        "stateName": "Arunachal Pradesh",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 35100,
+          "gdpInUSD": 439.8,
+          "growthRate": 7.3
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 37900, "gdpInUSD": 456.6, "growthRate": 8.0 },
+          { "year": "2024-25", "gdpInINR": 47800, "gdpInUSD": 575.9, "growthRate": 26.1 },
+          { "year": "2025-26", "gdpInINR": 47800, "gdpInUSD": 575.9, "growthRate": 0.0 }
+        ]
+      },
+      {
+        "stateName": "Mizoram",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 30700,
+          "gdpInUSD": 384.7,
+          "growthRate": 15.0
+        },
+        "yearWiseData": [
+          { "year": "2023-24", "gdpInINR": 33900, "gdpInUSD": 408.4, "growthRate": 10.4 },
+          { "year": "2024-25", "gdpInINR": 36000, "gdpInUSD": 433.7, "growthRate": 6.2 },
+          { "year": "2025-26", "gdpInINR": 39500, "gdpInUSD": 475.9, "growthRate": 9.7 },
+          { "year": "2026-27", "gdpInINR": 43800, "gdpInUSD": 527.7, "growthRate": 10.9 }
+        ]
+      },
+      {
+        "stateName": "Andaman and Nicobar Islands",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 11700,
+          "gdpInUSD": 146.6,
+          "growthRate": 12.5
+        },
+        "yearWiseData": []
+      },
+      {
+        "stateName": "Chandigarh",
+        "lastYear": {
+          "year": "2022-23",
+          "gdpInINR": 55000,
+          "gdpInUSD": 689.2,
+          "growthRate": 19.3
+        },
+        "yearWiseData": []
+      }
+    ]
+  }
+}

@@ -24,8 +24,8 @@ const InsightPage = React.forwardRef((props, ref) => {
   return (
     <section className="insight-page" id="insight-section">
       <div className="insight-page-inner">
-        <InsightsSelectedStatesBar ref={handleRef} />
         <InsightsTopBar />
+        <InsightsSelectedStatesBar ref={handleRef} />
         <div className="insight-body">
           <InsightsLeftPanel />
           <InsightsMainContent />
