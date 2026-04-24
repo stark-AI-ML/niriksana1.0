@@ -3,7 +3,9 @@
 
 import gdp from "./gdpFull.json";
 
-const STATE_SEEDS = {};
+const STATE_SEEDS = {
+  
+};
 
 function seededRandom(seed) {
   let s = seed;
@@ -199,6 +201,7 @@ export function generateStatistics(data, selectedStates) {
       }
     });
   });
+
 
   if (allValues.length === 0) {
     // Fallback to 'value' key

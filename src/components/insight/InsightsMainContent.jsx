@@ -24,16 +24,17 @@ const STATE_COLORS = [
   '#00cec9', '#6c5ce7', '#fd79a8', '#55efc4', '#fdcb6e',
 ];
 
+
 const InsightsMainContent = memo(() => {
-  const { selectedStates, activeGraphType } = useNiriksana();
+  const { selectedStates, activeGraphType, dataMode, setDataMode } = useNiriksana();
   const [showExportMenu, setShowExportMenu] = useState(false);
   const [showFullPreview, setShowFullPreview] = useState(false);
   const [selectedChartType, setSelectedChartType] = useState('line');
   const [timeRange, setTimeRange] = useState(12);
 
   const graphData = useMemo(() => {
-    return generateGraphData(activeGraphType, selectedStates, timeRange);
-  }, [activeGraphType, selectedStates, timeRange]);
+    return generateGraphData(activeGraphType, selectedStates, timeRange, dataMode);
+  }, [activeGraphType, selectedStates, timeRange, dataMode]);
 
   const statistics = useMemo(() => {
     return generateStatistics(graphData.data, selectedStates);
@@ -100,6 +101,50 @@ const InsightsMainContent = memo(() => {
   const renderChart = (height = 350) => {
     const isMulti = selectedStates.length > 1;
     const chartMargin = { top: 5, right: 30, left: 10, bottom: 5 };
+    const combinedMargin = { top: 5, right: 80, left: 10, bottom: 5 };
+
+    // For combined mode, use ComposedChart with dual Y-axes
+    if (activeGraphType === 'gdp' && dataMode === 'combined' && !isMulti) {
+      return (
+        <ResponsiveContainer width="100%" height={height}>
+          <ComposedChart data={graphData.data} margin={combinedMargin}>
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(0, 243, 255, 0.1)" />
+            <XAxis dataKey="period" stroke="rgba(0, 243, 255, 0.5)" tick={{ fontSize: 11 }} />
+            <YAxis 
+              yAxisId="left"
+              stroke="rgba(0, 243, 255, 0.5)" 
+              tick={{ fontSize: 11 }}
+              label={{ value: 'GDP ($ Billion USD)', angle: -90, position: 'insideLeft' }}
+            />
+            <YAxis 
+              yAxisId="right"
+              orientation="right"
+              stroke="rgba(168, 85, 247, 0.5)" 
+              tick={{ fontSize: 11 }}
+              label={{ value: 'Growth Rate (%)', angle: 90, position: 'insideRight' }}
+            />
+            <Tooltip content={<CustomTooltip />} />
+            <Legend />
+            <Bar 
+              yAxisId="left"
+              dataKey={`${selectedStates[0]}_gdp`} 
+              fill="rgba(0, 243, 255, 0.6)" 
+              name={`${selectedStates[0]} GDP`}
+              opacity={0.8}
+            />
+            <Line 
+              yAxisId="right"
+              type="monotone" 
+              dataKey={`${selectedStates[0]}_growth`} 
+              stroke="rgba(168, 85, 247, 0.8)"
+              strokeWidth={2}
+              dot={{ fill: 'rgba(168, 85, 247, 0.8)', r: 4 }}
+              name={`${selectedStates[0]} Growth Rate`}
+            />
+          </ComposedChart>
+        </ResponsiveContainer>
+      );
+    }
 
     switch (selectedChartType) {
       case 'bar':
@@ -172,7 +217,7 @@ const InsightsMainContent = memo(() => {
           </ResponsiveContainer>
         );
 
-      default: // line
+      default: 
         return (
           <ResponsiveContainer width="100%" height={height}>
             <LineChart data={graphData.data} margin={chartMargin}>
@@ -183,6 +228,7 @@ const InsightsMainContent = memo(() => {
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(0, 243, 255, 0.1)" />
+
               <XAxis dataKey="period" stroke="rgba(0, 243, 255, 0.5)" tick={{ fontSize: 11 }} />
               <YAxis stroke="rgba(0, 243, 255, 0.5)" tick={{ fontSize: 11 }} />
               <Tooltip content={<CustomTooltip />} />
@@ -328,6 +374,36 @@ const InsightsMainContent = memo(() => {
           />
           <span className="time-value">{timeRange}</span>
         </div>
+
+        {/* Data Mode Selector - Only show for GDP */}
+        {activeGraphType === 'gdp' && (
+          <div className="data-mode-selector">
+            <label className="control-label">Data Mode:</label>
+            <div className="mode-buttons">
+              <button
+                className={`mode-btn ${dataMode === 'normal' ? 'active' : ''}`}
+                onClick={() => setDataMode('normal')}
+                title="Show GDP Values"
+              >
+                💰 GDP
+              </button>
+              <button
+                className={`mode-btn ${dataMode === 'growth' ? 'active' : ''}`}
+                onClick={() => setDataMode('growth')}
+                title="Show Growth Rate"
+              >
+                📊 Growth Rate
+              </button>
+              <button
+                className={`mode-btn ${dataMode === 'combined' ? 'active' : ''}`}
+                onClick={() => setDataMode('combined')}
+                title="Show Both"
+              >
+                🔗 Combined
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Graph Container */}
@@ -413,6 +489,8 @@ const InsightsMainContent = memo(() => {
     </main>
   );
 });
+
+
 
 InsightsMainContent.displayName = 'InsightsMainContent';
 

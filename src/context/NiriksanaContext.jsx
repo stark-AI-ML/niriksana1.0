@@ -32,6 +32,7 @@ export function NiriksanaProvider({ children }) {
   const [selectedStates, setSelectedStates] = useState(['Uttar Pradesh']);
   const [activeGraphType, setActiveGraphType] = useState('gdp');
   const [comparisonMode, setComparisonMode] = useState('unified');
+  const [dataMode, setDataMode] = useState('normal'); // 'normal' | 'growth' | 'combined'
 
   const toggleState = useCallback((stateName) => {
     setSelectedStates((prev) => {
@@ -69,11 +70,13 @@ export function NiriksanaProvider({ children }) {
     setActiveGraphType,
     comparisonMode,
     setComparisonMode,
+    dataMode,
+    setDataMode,
     toggleState,
     addState,
     removeState,
     clearStates,
-  }), [selectedStates, activeGraphType, comparisonMode, toggleState, addState, removeState, clearStates]);
+  }), [selectedStates, activeGraphType, comparisonMode, dataMode, toggleState, addState, removeState, clearStates]);
 
   return (
     <NiriksanaContext.Provider value={value}>

@@ -64,6 +64,35 @@
   align-items: center;
 }
 
+/* Data Source Badge */
+.data-source-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.data-source-badge.real {
+  color: #22ff22;
+  background: rgba(34, 255, 34, 0.08);
+  border: 1px solid rgba(34, 255, 34, 0.3);
+  text-shadow: 0 0 6px rgba(34, 255, 34, 0.4);
+}
+
+.data-source-badge.mock {
+  color: #ff9f43;
+  background: rgba(255, 159, 67, 0.08);
+  border: 1px solid rgba(255, 159, 67, 0.3);
+  text-shadow: 0 0 6px rgba(255, 159, 67, 0.3);
+}
+
 .action-btn {
   display: flex;
   align-items: center;
@@ -222,6 +251,43 @@
   font-weight: 700;
   min-width: 20px;
   text-align: center;
+}
+
+/* Data Mode Selector */
+.data-mode-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.mode-buttons {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.mode-btn {
+  background: rgba(26, 37, 64, 0.6);
+  border: 1px solid rgba(0, 243, 255, 0.15);
+  border-radius: 4px;
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.mode-btn:hover {
+  border-color: rgba(0, 243, 255, 0.4);
+  background: rgba(0, 243, 255, 0.08);
+}
+
+.mode-btn.active {
+  border-color: var(--accent-cyan);
+  background: rgba(0, 243, 255, 0.15);
+  box-shadow: 0 0 8px rgba(0, 243, 255, 0.3);
+  color: var(--accent-cyan);
+  font-weight: 700;
 }
 
 /* Graph Area */

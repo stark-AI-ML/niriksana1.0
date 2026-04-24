@@ -57,9 +57,8 @@ const App = () => {
           </button>
         </div>
 
-        <ReligionComposedChart></ReligionComposedChart>
       </div>
-      
+
     </NiriksanaProvider>
   );
 };
